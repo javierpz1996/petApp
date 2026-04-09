@@ -6,4 +6,6 @@ export type Mascota = {
   edad?: number;
   sexo?: "macho" | "hembra";
   notas?: string;
+  /** URL de la foto de la mascota */
+  imagenUrl?: string;
 };

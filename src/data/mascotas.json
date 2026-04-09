@@ -6,7 +6,8 @@
     "raza": "Mestizo",
     "edad": 3,
     "sexo": "hembra",
-    "notas": "Le encanta el parque por las mañanas."
+    "notas": "Le encanta el parque por las mañanas.",
+    "imagenUrl": "https://pampermut.com/blog/wp-content/uploads/2025/02/Plantilla-Blog-1733-x-1155-px-13.jpg"
   },
   {
     "id": "2",
@@ -14,14 +15,54 @@
     "especie": "Gato",
     "raza": "Siamés",
     "edad": 5,
-    "sexo": "macho"
+    "sexo": "macho",
+    "imagenUrl": "https://images.ctfassets.net/denf86kkcx7r/4IPlg4Qazd4sFRuCUHIJ1T/f6c71da7eec727babcd554d843a528b8/gatocomuneuropeo-97?fm=webp&w=612"
   },
   {
     "id": "3",
-    "nombre": "Coco",
-    "especie": "Conejo",
+    "nombre": "Rocky",
+    "especie": "Perro",
+    "raza": "Labrador",
+    "edad": 4,
+    "sexo": "macho",
+    "notas": "Muy sociable con otros perros.",
+    "imagenUrl": "https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=800&q=80"
+  },
+  {
+    "id": "4",
+    "nombre": "Nina",
+    "especie": "Gato",
+    "raza": "Europeo",
     "edad": 2,
     "sexo": "hembra",
-    "notas": "Dieta con heno y verduras."
+    "imagenUrl": "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=800&q=80"
+  },
+  {
+    "id": "5",
+    "nombre": "Thor",
+    "especie": "Perro",
+    "raza": "Pastor alemán",
+    "edad": 6,
+    "sexo": "macho",
+    "notas": "Entrenado en obediencia básica.",
+    "imagenUrl": "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=800&q=80"
+  },
+  {
+    "id": "6",
+    "nombre": "Simba",
+    "especie": "Perro",
+    "raza": "Bulldog francés",
+    "edad": 2,
+    "sexo": "macho",
+    "imagenUrl": "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=800&q=80"
+  },
+  {
+    "id": "7",
+    "nombre": "Bruno",
+    "especie": "Perro",
+    "raza": "Beagle",
+    "edad": 7,
+    "sexo": "macho",
+    "imagenUrl": "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=800&q=80"
   }
 ]
