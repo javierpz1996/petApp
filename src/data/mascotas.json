@@ -1,0 +1,27 @@
+[
+  {
+    "id": "1",
+    "nombre": "Luna",
+    "especie": "Perro",
+    "raza": "Mestizo",
+    "edad": 3,
+    "sexo": "hembra",
+    "notas": "Le encanta el parque por las mañanas."
+  },
+  {
+    "id": "2",
+    "nombre": "Michi",
+    "especie": "Gato",
+    "raza": "Siamés",
+    "edad": 5,
+    "sexo": "macho"
+  },
+  {
+    "id": "3",
+    "nombre": "Coco",
+    "especie": "Conejo",
+    "edad": 2,
+    "sexo": "hembra",
+    "notas": "Dieta con heno y verduras."
+  }
+]
