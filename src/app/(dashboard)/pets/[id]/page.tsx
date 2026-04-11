@@ -24,7 +24,7 @@ export default async function MascotaDetallePage({ params }: Props) {
       <Button variant="outline" size="sm" className="w-fit" asChild>
         <Link href="/">← Volver al inicio</Link>
       </Button>
-      <MascotaCard mascota={mascota} />
+      <MascotaCard mascota={mascota} variant="detail" />
     </div>
   );
 }

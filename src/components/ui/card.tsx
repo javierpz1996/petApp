@@ -98,6 +98,10 @@ export type CardImageProps = {
   badgeText?: string
   title?: React.ReactNode
   description?: React.ReactNode
+  /** Si se pasa, reemplaza el botón del pie (p. ej. reacciones en detalle). */
+  footer?: React.ReactNode
+  /** Por defecto limita la descripción a varias líneas; en detalle suele ir en false. */
+  clampDescription?: boolean
   actionLabel?: string
   /** Si viene, el botón del pie enlaza con Next.js `Link`. */
   actionHref?: string
@@ -109,12 +113,14 @@ export function CardImage({
   badgeText = "Featured",
   title = "Design systems meetup",
   description = "A practical talk on component APIs, accessibility, and shipping faster.",
+  footer,
+  clampDescription = true,
   actionLabel = "View Event",
   actionHref,
 }: CardImageProps = {}) {
   return (
-    <Card className="relative mx-auto flex h-full w-full max-w-none flex-col rounded-none pt-0">
-      <div className="relative min-h-[200px] w-full shrink-0 flex-[3] overflow-hidden">
+    <Card className="relative mx-auto flex h-full w-full max-w-none flex-col gap-0 rounded-none py-0">
+      <div className="relative aspect-[4/3] min-h-[140px] w-full shrink-0 overflow-hidden sm:min-h-[160px]">
         <div className="pointer-events-none absolute inset-0 z-10 bg-black/10" />
         <img
           src={imageSrc}
@@ -122,23 +128,45 @@ export function CardImage({
           className="absolute inset-0 z-0 h-full w-full object-cover"
         />
       </div>
-      <div className="flex min-h-0 flex-[2] flex-col">
-        <CardHeader className="flex min-h-0 flex-1 flex-col gap-3 rounded-none">
-          <div className="flex w-full items-center justify-between gap-2">
-            <CardTitle className="min-w-0 flex-1">{title}</CardTitle>
-            <Badge variant="secondary" className="shrink-0">
+      <div className="flex min-h-0 flex-1 flex-col justify-between">
+        <CardHeader className="flex flex-col gap-0 rounded-none px-4 pb-4 pt-4 sm:px-5 sm:pb-5 sm:pt-5">
+          <div className="flex w-full min-w-0 items-start justify-between gap-3 pb-3">
+            <CardTitle className="min-w-0 flex-1 text-lg font-semibold leading-snug tracking-tight">
+              {title}
+            </CardTitle>
+            <Badge variant="secondary" className="mt-0.5 max-w-[45%] shrink-0 truncate">
               {badgeText}
             </Badge>
           </div>
-          <CardDescription className="line-clamp-4">{description}</CardDescription>
+          <div className="pt-2">
+            <CardDescription
+              className={cn(
+                "text-[13px] leading-[1.55] text-pretty break-words",
+                clampDescription ? "line-clamp-6" : "line-clamp-none",
+                "text-muted-foreground"
+              )}
+            >
+              {description}
+            </CardDescription>
+          </div>
         </CardHeader>
-        <CardFooter className="mt-auto shrink-0 rounded-none">
-          {actionHref ? (
-            <Button className="w-full" asChild>
+        <CardFooter
+          className={cn(
+            "w-full shrink-0 rounded-none border-t border-border/60 px-4 pb-4 sm:px-5 sm:pb-5",
+            footer !== undefined ? "pt-0" : "pt-3",
+            footer !== undefined
+              ? "flex-col items-stretch gap-3"
+              : "flex-col items-stretch gap-0"
+          )}
+        >
+          {footer !== undefined ? (
+            footer
+          ) : actionHref ? (
+            <Button className="w-full shrink-0" asChild>
               <Link href={actionHref}>{actionLabel}</Link>
             </Button>
           ) : (
-            <Button className="w-full">{actionLabel}</Button>
+            <Button className="w-full shrink-0">{actionLabel}</Button>
           )}
         </CardFooter>
       </div>

@@ -29,11 +29,7 @@ export default async function MascotasPage() {
             <Button asChild>
               <Link href="/pets/nueva">Agregar mascota</Link>
             </Button>
-          ) : (
-            <Button variant="outline" asChild>
-              <Link href="/login?next=/pets/nueva">Iniciar sesión para agregar</Link>
-            </Button>
-          )}
+          ) : null}
         </div>
         {mascotas.length === 0 ? (
           <p className="text-muted-foreground">
